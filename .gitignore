@@ -1,0 +1,10 @@
+.env
+*.db
+__pycache__/
+venv/
+.venv/
+node_modules/
+.claude/agent-memory*/
+*.crx
+*.pem
+*.zip

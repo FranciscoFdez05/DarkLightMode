@@ -1,0 +1,17 @@
+/*
+ * Capa base anti-parpadeo. El manifiesto la carga en todas las paginas, pero
+ * no hace nada hasta que <html> recibe el atributo data-dark-light-mode.
+ * Los colores llegan como variables desde la paleta de content.js.
+ */
+@media screen {
+  :root[data-dark-light-mode] {
+    color-scheme: dark !important;
+    background-color: var(--dlm-background) !important;
+    color: var(--dlm-text-primary) !important;
+  }
+
+  :root[data-dark-light-mode] body {
+    background-color: var(--dlm-background) !important;
+    color: var(--dlm-text-primary) !important;
+  }
+}

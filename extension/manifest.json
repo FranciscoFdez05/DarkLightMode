@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "DarkLightMode",
+  "version": "0.8.0",
+  "description": "Aplica un modo oscuro atenuado (Dim) a cualquier web sin invertir colores ni tocar las imágenes.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting", "activeTab", "commands"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["baseStyles.css"],
+      "js": ["colorUtils.js", "themeEngine.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "action": {
+    "default_title": "DarkLightMode: activar en este sitio",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "toggleDarkMode": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Activar o desactivar el modo oscuro en el sitio actual"
+    }
+  }
+}
